@@ -79,11 +79,42 @@ class SerrJaugeElement extends HTMLElement {
     this._apply(name);
   }
 
-  /** Propriété pratique (Hilla/React/JS) : el.value = 42. */
+  // ---- Propriétés refléchies sur les attributs (API JS/Hilla/React + Flow setProperty) ----
+  /** Valeur cible (clampée par max côté moteur). el.value = 42. */
   get value() {
     return this._gauge ? this._gauge.target : this._num('value', 0);
   }
   set value(v) { this.setAttribute('value', v); }
+
+  get max() { return this._num('max', 100); }
+  set max(v) { this.setAttribute('max', v); }
+
+  get symbol() { return this.getAttribute('symbol') ?? '%'; }
+  set symbol(v) { this.setAttribute('symbol', v ?? '%'); }
+
+  get waveDir() { return this._num('wave-dir', 1) < 0 ? -1 : 1; }
+  set waveDir(v) { this.setAttribute('wave-dir', Number(v) < 0 ? -1 : 1); }
+
+  get waveMs() { return this._num('wave-ms', 3000); }
+  set waveMs(v) { this.setAttribute('wave-ms', v); }
+
+  get waveCount() { return this._num('wave-count', 2); }
+  set waveCount(v) { this.setAttribute('wave-count', v); }
+
+  get waveHeight() { return this._num('wave-height', 4.5); }
+  set waveHeight(v) { this.setAttribute('wave-height', v); }
+
+  get decimals() { return this._num('decimals', 0); }
+  set decimals(v) { this.setAttribute('decimals', v); }
+
+  get logoUrl() { return this.getAttribute('logo-url'); }
+  set logoUrl(v) { v == null ? this.removeAttribute('logo-url') : this.setAttribute('logo-url', v); }
+
+  get bubbles() { return this._attrOn('bubbles', true); }
+  set bubbles(on) { on ? this.removeAttribute('bubbles') : this.setAttribute('bubbles', 'off'); }
+
+  get backWave() { return this._attrOn('back-wave', true); }
+  set backWave(on) { on ? this.removeAttribute('back-wave') : this.setAttribute('back-wave', 'off'); }
 
   // ---------------------------------------------------------------- private
 
