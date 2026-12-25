@@ -6,7 +6,7 @@ dependency** (no Lit, no chart library — one vanilla ES module, ~16 KB),
 self-contained styles in a shadow DOM, fully recolorable from Java or from
 CSS.
 
-![SerrJauge demo](docs/screenshot.png)
+![SerrJauge demo](docs/demo.gif)
 
 ## Highlights
 
