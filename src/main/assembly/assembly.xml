@@ -14,7 +14,7 @@
 
     <fileSets>
         <fileSet>
-            <directory>..</directory>
+            <directory>${project.basedir}</directory>
             <includes>
                 <include>LICENSE</include>
                 <include>README.md</include>

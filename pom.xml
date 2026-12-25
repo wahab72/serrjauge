@@ -6,7 +6,7 @@
 
     <groupId>org.vaadin.addons.serrjauge</groupId>
     <artifactId>serrjauge</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.0</version>
     <name>SerrJauge</name>
     <description>Liquid gauge for Vaadin — animated water, waves and bubbles, zero JavaScript dependency</description>
 
