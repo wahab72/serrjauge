@@ -88,14 +88,18 @@ public class SerrJauge extends Component implements HasSize, HasStyle {
     // ---------------------------------------------------------------- value
 
     /**
-     * Sets the gauge value (clamped to {@code [0, max]}). The visual level
-     * eases towards the target; the counter follows the displayed level.
+     * Sets the gauge value (clamped to {@code [0, max]} — the clamp is
+     * applied server-side, so {@link #getValue()} always reports the value
+     * the gauge actually displays). The visual level eases towards the
+     * target; the counter follows the displayed level.
      *
      * @param value
      *            the target value
      */
     public void setValue(double value) {
-        getElement().setProperty("value", value);
+        double max = getMaxValue();
+        double clamped = Math.max(0, Math.min(max, value));
+        getElement().setProperty("value", clamped);
     }
 
     /** Returns the current target value (already clamped by the engine). */

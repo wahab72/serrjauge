@@ -26,14 +26,19 @@ public class ThemeChangeSupport
              */
 
             // But Vaadin does some hack and sends the original query string as "query" query parameter...
-            String realQueryParameters = request.getParameter("query");
+            String realQueryParameters = request == null ? null
+                    : request.getParameter("query");
 
+            // Browserless (mocked env) : aucune requête, aucun paramètre —
+            // on retombe alors simplement sur le thème par défaut.
             String parameter = "";
-            String[] split = realQueryParameters.split("=");
-            for(int i = 0; i < split.length; i++) {
-                if(split[i].equals("theme")) {
-                    parameter = split[i+1];
-                    break;
+            if (realQueryParameters != null) {
+                String[] split = realQueryParameters.split("=");
+                for (int i = 0; i + 1 < split.length; i++) {
+                    if (split[i].equals("theme")) {
+                        parameter = split[i + 1];
+                        break;
+                    }
                 }
             }
 
